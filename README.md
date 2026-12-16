@@ -1,12 +1,14 @@
 # nahkarele
 
-**Interactive nahkarele simulator.** _Nahkarele_ (Finnish, "leather relay") is an old
-term for a person placed inside an automated process to pass along what the machine
-already knows. The 2026 edition is the _meat proxy_: the human between two AI agents.
+**▶ [Live demo](https://nahkarele.invinite.tech)**
 
-[![the boot factory and the office, mid-shift](static/og.jpg)](https://nahkarele.invinite.tech)
+[![The word nahkarele beside two pixel-art scenes, a worker at a rubber boot conveyor and an office desk between two AIs](static/og.jpg)](https://nahkarele.invinite.tech)
 
-Two jobs:
+A short browser game about being the human in an automated process. _Nahkarele_ (Finnish,
+"leather relay") is an old term for a person placed there to pass along what the machine already
+knows. The 2026 edition is the _meat proxy_, the human between two AI agents.
+
+You can work either job for a week:
 
 - **1978 · kumitehdas.** Rubber boots stop at your gate one by one. Stamp the defective
   ones, pass the rest, before the queue backs up and boots fall on the floor. Work fast and
@@ -29,22 +31,20 @@ yarn validate        # typecheck + lint + format + unit tests
 yarn build           # static SPA in dist/
 ```
 
-SvelteKit (adapter-static) + Svelte 5 runes, [halo-design](https://github.com/eetu/claude-skills)
-tokens, yarn vendored in `.yarn/releases/`, node pinned in `.node-version`.
+Yarn is included in the repository, and the Node version is in `.node-version`. The sprites are
+drawn with [dab](https://github.com/eetu/dab). [CLAUDE.md](CLAUDE.md) describes how the code is
+organised.
 
-Both games are pure engines (`src/lib/factory/`, `src/lib/office/`) with vitest tests; the
-factory's asserts that its output does not depend on the player. Sprites are
-[dab](https://github.com/eetu/dab) character-grid JSON in `src/lib/sprites/`.
-The orientation cassette's reel physics come from
-[eetu/scene](https://github.com/eetu/scene/blob/main/packages/player/src/cassette.ts).
-
-## Container
+## Run your own
 
 ```sh
-podman build -t nahkarele .
-podman run --rm -p 8080:8080 nahkarele   # http://localhost:8080
+podman run --rm -p 8080:8080 ghcr.io/eetu/nahkarele:latest   # http://localhost:8080
 ```
 
-Rootless nginx on port 8080, published to `ghcr.io/eetu/nahkarele` on `main` and `v*`
-tags. Optional [Liwan](https://liwan.dev) analytics, off unless `LIWAN_SCRIPT_URL` and
-`LIWAN_ENTITY` are both set (same as [logo](https://github.com/eetu/logo)).
+The image is nginx serving the built page, without root. To build it yourself, run
+`podman build -t nahkarele .` in the repository. All of its settings are optional:
+
+| Variable                            | Effect                                                                                |
+| ----------------------------------- | ------------------------------------------------------------------------------------- |
+| `SITE_URL`                          | Your `https://` address. A link preview in a chat needs it to find the picture        |
+| `LIWAN_SCRIPT_URL` + `LIWAN_ENTITY` | Counts visits with [Liwan](https://liwan.dev). Nothing is counted unless both are set |
