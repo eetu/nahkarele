@@ -15,23 +15,19 @@ updates:
           - minor
           - patch
 
+  # docker and github-actions only honour `default-days`: the semver-* keys break their parsing.
   - package-ecosystem: docker
     directory: "/"
     schedule:
       interval: weekly
     cooldown:
       default-days: 7
-      semver-major-days: 14
-      semver-minor-days: 7
-      semver-patch-days: 5
     groups:
       minor-and-patch:
         update-types:
           - minor
           - patch
 
-  # github-actions only honours `default-days` — the semver-* keys silently
-  # break parsing for this ecosystem, so they're omitted.
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
